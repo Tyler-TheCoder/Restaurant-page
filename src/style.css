@@ -1,0 +1,111 @@
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+    color: #2c1810;
+    background-color: #fdf6ed;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+header {
+    width: 100%;
+    background: linear-gradient(135deg, rgba(92, 46, 26, 0.827) 30%, rgba(139, 69, 19, 0.824) 70%);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 1rem 0;
+    box-shadow: 0 2px 12px rgba(44, 24, 16, 0.2);
+    position: fixed;
+    top: 0;
+    z-index: 4;
+}
+
+nav {
+    max-width: 700px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+}
+
+.navigation {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 1rem;
+    color: #fdf6ed;
+    background: transparent;
+    border: none;
+    padding: 0.5rem 0.2rem;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    position: relative;
+    transition: color 0.25s ease;
+}
+
+.navigation::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 50%;
+    width: 100%;
+    height: 2px;
+    background: #fdf6ed;
+    transform: translateX(-50%) scaleX(0);
+    transition: transform 0.3s ease;
+    border-radius: 2px;
+}
+
+.navigation:hover::after,
+.navigation.active::after {
+    transform: translateX(-50%) scaleX(1);
+}
+
+#content {
+    width: 100%;
+    max-width: 800px;
+    margin: 5.5rem auto 3rem;
+    padding: 2rem;
+    background: #fffaf3;
+    border-radius: 16px;
+    box-shadow: 0 4px 24px rgba(44, 24, 16, 0.08);
+    min-height: 400px;
+}
+
+h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+    color: #5c2e1a;
+    margin-bottom: 1rem;
+}
+
+h1 { font-size: 2.5rem; }
+h2 { font-size: 2rem; }
+h3 { font-size: 1.4rem; }
+
+p {
+    line-height: 1.7;
+    margin-bottom: 1.2rem;
+    color: #3d2a1e;
+}
+
+.menu-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    background: #fdf6ed;
+    padding: 1rem 1.2rem;
+    border-radius: 10px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    cursor: default;
+}
+
+.menu-item:hover {
+    transform: scale(1.03);
+    box-shadow: 0 4px 14px rgba(44, 24, 16, 0.1);
+}
